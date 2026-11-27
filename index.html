@@ -269,18 +269,18 @@
     .formule .f-badge{ position:absolute; top:-10px; right:12px; padding:.15rem .6rem; border-radius:999px; font-size:.68rem; font-weight:500; color:var(--abismo); background:var(--oro); }
     .formule-detail[hidden]{ display:none !important; }
     @media (max-width:380px){ .formule{ padding:16px 12px 14px; } .formule .f-prix{ font-size:1.7rem; } }
-    /* Galerie : fond naturel clair (lin), photos en grille, agrandissement au clic */
-    .galerie-section{ background:linear-gradient(180deg,#f4ede2 0%,#efe6d8 100%); color:#2b2233; }
-    .galerie-section h2{ color:#2b2233; }
-    .galerie-intro{ color:rgba(43,34,51,.72); }
-    .galerie-orn{ color:#a8864a; }
+    /* Galerie : même fond que le reste du site, photos en grille, agrandissement au clic */
+    .galerie-section{ background:linear-gradient(180deg,transparent,rgba(26,11,46,.6) 30%,rgba(26,11,46,.6) 70%,transparent); }
+    #galerie.galerie-section{ padding-top:1.5rem; }
+    .galerie-intro{ color:rgba(247,241,232,.7); }
+    .galerie-orn{ color:var(--oro); }
     .galerie-grille{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
     .galerie-item{ margin:0; }
-    .galerie-btn{ display:block; width:100%; padding:0; border:0; border-radius:18px; overflow:hidden; cursor:zoom-in; background:#e3d8c6; box-shadow:0 10px 30px -18px rgba(60,40,20,.45); }
+    .galerie-btn{ display:block; width:100%; padding:0; border:1px solid rgba(214,180,110,.25); border-radius:18px; overflow:hidden; cursor:zoom-in; background:rgba(255,255,255,.03); box-shadow:0 18px 40px -22px rgba(0,0,0,.7); }
     .galerie-btn img{ display:block; width:100%; aspect-ratio:3/4; object-fit:cover; transition:transform .6s ease; }
     .galerie-btn:hover img{ transform:scale(1.04); }
-    .galerie-btn:focus-visible{ outline:2px solid #a8864a; outline-offset:3px; }
-    .galerie-item figcaption{ margin-top:10px; text-align:center; font-family:"Cormorant Garamond",serif; font-style:italic; font-size:1.1rem; color:#5b4a38; }
+    .galerie-btn:focus-visible{ outline:2px solid var(--oro-claro); outline-offset:3px; }
+    .galerie-item figcaption{ margin-top:10px; text-align:center; font-family:"Cormorant Garamond",serif; font-style:italic; font-size:1.1rem; color:var(--lila); }
     @media (max-width:1023px){ .galerie-grille{ grid-template-columns:repeat(3,1fr); } }
     @media (max-width:640px){ .galerie-grille{ grid-template-columns:repeat(2,1fr); gap:12px; } .galerie-item figcaption{ font-size:.95rem; margin-top:6px; } }
     .visionneuse{ border:0; padding:0; background:transparent; max-width:100vw; max-height:100vh; width:100vw; height:100vh; }
@@ -774,7 +774,7 @@
     </section>
 
     <!-- =====================================================================
-         GALERIE — photos du cabinet et des soins (fond naturel, clair)
+         GALERIE — photos du cabinet et des soins (même fond que le site)
          Photos dans img/galerie/ (600 px pour la grille, 1200 px pour l'agrandissement)
          ===================================================================== -->
     <section id="galerie" class="galerie-section relative py-24 lg:py-32">

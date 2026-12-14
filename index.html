@@ -367,6 +367,41 @@
     .fi-infos dd{ margin-top:6px; display:grid; gap:6px; font-size:.92rem; line-height:1.5; color:var(--perla); }
     .fi-infos > div.fi-large{ flex-basis:100%; }
         @media (max-width: 560px){ .fi-infos{ grid-template-columns:1fr; } }
+    /* Calendrier Reiki : en ligne (lila) / présentiel Barcelone (or) */
+    .cal-zone{ max-width:58rem; margin:3rem auto 0; }
+    .cal-eyebrow{ text-align:center; font-size:1.35rem; font-style:italic; color:var(--oro-claro); margin-bottom:1.25rem; }
+    .cal-duo{ display:grid; gap:18px; }
+    @media (min-width:768px){ .cal-duo{ grid-template-columns:1fr 1fr; } }
+    .cal{ position:relative; display:flex; flex-direction:column; gap:16px; padding:24px 22px; border-radius:26px; text-align:left; }
+    .cal-online{ border:1.5px solid rgba(199,174,232,.55); background:linear-gradient(160deg,rgba(107,63,160,.38),rgba(26,11,46,.85)); box-shadow:0 0 40px -12px rgba(199,174,232,.45); }
+    .cal-bcn{ border:1.5px solid rgba(214,180,110,.75); background:linear-gradient(160deg,rgba(214,180,110,.2),rgba(26,11,46,.85)); box-shadow:0 0 40px -12px rgba(214,180,110,.55); }
+    .cal-tete{ display:flex; align-items:center; gap:14px; }
+    .cal-ico{ flex:none; display:grid; place-items:center; width:46px; height:46px; border-radius:50%; }
+    .cal-online .cal-ico{ background:var(--lila); color:#1a0b2e; }
+    .cal-bcn .cal-ico{ background:linear-gradient(135deg,var(--oro-claro),var(--oro)); color:#1a0b2e; }
+    .cal-badge{ font-family:Montserrat,sans-serif; font-weight:700; font-size:.95rem; letter-spacing:.14em; text-transform:uppercase; }
+    .cal-online .cal-badge{ color:var(--lila); }
+    .cal-bcn .cal-badge{ color:var(--oro-claro); }
+    .cal-sous{ margin-top:2px; font-size:.8rem; color:rgba(247,241,232,.65); }
+    .cal-niveau{ display:flex; align-items:center; gap:14px; padding-top:14px; border-top:1px solid rgba(247,241,232,.1); }
+    .cal-niv{ flex:none; width:4.6rem; font-family:"Cormorant Garamond",serif; font-size:1.15rem; color:var(--perla); }
+    .cal-dates{ display:flex; flex-wrap:wrap; gap:8px; }
+    .cal-date{ display:flex; flex-direction:column; align-items:center; justify-content:center; width:60px; padding:6px 0 7px; border-radius:14px; line-height:1.05; }
+    .cal-date small{ font-size:.66rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+    .cal-date b{ font-family:"Cormorant Garamond",serif; font-size:1.8rem; font-weight:600; }
+    .cal-online .cal-date{ background:rgba(199,174,232,.14); border:1px solid rgba(199,174,232,.6); color:var(--lila); }
+    .cal-bcn .cal-date{ background:linear-gradient(160deg,var(--oro-claro),var(--oro)); color:#1a0b2e; }
+    .cal-btn{ margin-top:auto; align-self:flex-start; padding:.6rem 1.3rem; border-radius:999px; font-size:.85rem; font-weight:600; transition:transform .2s; }
+    .cal-btn:hover{ transform:translateY(-2px); }
+    .cal-online .cal-btn{ border:1px solid var(--lila); color:var(--lila); }
+    .cal-bcn .cal-btn{ background:linear-gradient(135deg,var(--oro-claro),var(--oro)); color:#1a0b2e; }
+    .fi-corps .cal-duo{ margin-top:20px; }
+    .fi-infos > div.fi-online{ border-color:rgba(199,174,232,.5); }
+    .fi-infos > div.fi-online dt{ color:var(--lila); font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+    .fi-infos > div.fi-online .fi-payer{ background:var(--lila); }
+    .fi-infos > div.fi-bcn{ border-color:rgba(214,180,110,.7); background:rgba(214,180,110,.07); }
+    .fi-infos > div.fi-bcn dt{ color:var(--oro-claro); font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+    @media (max-width:420px){ .cal{ padding:20px 16px; } .cal-niveau{ flex-direction:column; align-items:flex-start; gap:8px; } }
     body.fiche-ouverte{ overflow:hidden; }
     @media (max-width: 860px){
       .fi-hero{ grid-template-columns:1fr; padding:64px 22px 28px; }
@@ -845,6 +880,8 @@
           <h2 class="font-display mt-4 text-4xl font-light sm:text-5xl lg:text-6xl">Apprenez à prendre soin par l'énergie</h2>
           <p class="mt-6 leading-relaxed text-perla/70">Je transmets ce que plus de 20 ans de pratique m'ont appris, à travers la formation Reiki.</p>
         </div>
+        <!-- Calendrier Reiki : en ligne (lila) / présentiel Barcelone (or). Chaque date disparaît après le jour J (data-jusqua). -->
+        <div class="revelar cal-zone"><p class="cal-eyebrow font-display">Prochaines dates · Reiki Usui tibétain</p><div class="cal-duo"><div class="cal cal-online"><div class="cal-tete"><span class="cal-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><p class="cal-badge">En ligne</p><p class="cal-sous">Cours en direct, depuis chez vous</p></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 1</p><div class="cal-dates"><span class="cal-date" data-jusqua="2026-12-19"><small>sam.</small><b>19</b><small>déc.</small></span><span class="cal-date" data-jusqua="2027-01-09"><small>sam.</small><b>9</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-01-23"><small>sam.</small><b>23</b><small>janv.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 2</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-02-20"><small>sam.</small><b>20</b><small>févr.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 3</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-03-13"><small>sam.</small><b>13</b><small>mars</small></span></div></div><a href="#fiche-reiki" data-fiche="fiche-reiki" data-cible="tarifs" class="cal-btn">Réserver en ligne</a></div><div class="cal cal-bcn"><div class="cal-tete"><span class="cal-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><p class="cal-badge">Présentiel à Barcelone</p><p class="cal-sous">Tandem Studios · Via Laietana 45</p></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 1</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-01-16"><small>sam.</small><b>16</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-01-30"><small>sam.</small><b>30</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-02-27"><small>sam.</small><b>27</b><small>févr.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 2</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-01-31"><small>dim.</small><b>31</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-02-28"><small>dim.</small><b>28</b><small>févr.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 3</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-03-14"><small>dim.</small><b>14</b><small>mars</small></span></div></div><a href="#fiche-reiki" data-fiche="fiche-reiki" data-cible="tarifs" class="cal-btn">Réserver à Barcelone</a></div></div></div>
         <div class="mt-14 grid gap-6" style="max-width:30rem;margin-left:auto;margin-right:auto">
           <article class="revelar flex flex-col overflow-hidden rounded-[32px] border border-oro/30" style="background:linear-gradient(180deg,rgba(26,11,46,.95),rgba(61,26,99,.75))">
             <div class="relative aspect-[11/10]">
@@ -876,8 +913,6 @@
               <dl class="mt-7 space-y-2 border-t border-oro/20 pt-5 text-left text-sm">
                 <div class="flex justify-between gap-4"><dt class="text-perla/50">Format</dt><dd class="text-right text-perla">En ligne ou à Barcelone</dd></div>
                 <div class="flex justify-between gap-4"><dt class="text-perla/50">Durée</dt><dd class="text-right text-perla">1 jour par niveau</dd></div>
-                <div class="flex justify-between gap-4"><dt class="text-perla/50">Prochaine date en ligne</dt><dd class="text-right text-perla"><span data-jusqua="2026-12-19">19 décembre 2026</span><span data-apres="2026-12-19" data-jusqua="2027-01-09" hidden>9 janvier 2027</span><span data-apres="2027-01-09" hidden>23 janvier 2027</span></dd></div>
-                <div class="flex justify-between gap-4"><dt class="text-perla/50">Prochaine date à Barcelone</dt><dd class="text-right text-perla"><span data-jusqua="2027-01-16">16 janvier 2027</span><span data-apres="2027-01-16" data-jusqua="2027-01-30" hidden>30 janvier 2027</span><span data-apres="2027-01-30" hidden>27 février 2027</span></dd></div>
                 <div class="flex justify-between gap-4"><dt class="text-perla/50">Tarif</dt><dd class="text-right text-perla"><span data-jusqua="2027-01-10">Dès 150 €</span><span data-apres="2027-01-10" hidden>Dès 180 €</span></dd></div>
               </dl>
               <div class="mt-auto flex flex-wrap justify-center gap-3 !mt-8">
@@ -1149,13 +1184,12 @@
           </section>
           <section class="fi-bloc">
             <h3 class="font-display fi-h">Dates et tarifs</h3>
+            <div class="cal-duo"><div class="cal cal-online"><div class="cal-tete"><span class="cal-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><p class="cal-badge">En ligne</p><p class="cal-sous">Cours en direct, depuis chez vous</p></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 1</p><div class="cal-dates"><span class="cal-date" data-jusqua="2026-12-19"><small>sam.</small><b>19</b><small>déc.</small></span><span class="cal-date" data-jusqua="2027-01-09"><small>sam.</small><b>9</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-01-23"><small>sam.</small><b>23</b><small>janv.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 2</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-02-20"><small>sam.</small><b>20</b><small>févr.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 3</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-03-13"><small>sam.</small><b>13</b><small>mars</small></span></div></div></div><div class="cal cal-bcn"><div class="cal-tete"><span class="cal-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><p class="cal-badge">Présentiel à Barcelone</p><p class="cal-sous">Tandem Studios · Via Laietana 45</p></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 1</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-01-16"><small>sam.</small><b>16</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-01-30"><small>sam.</small><b>30</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-02-27"><small>sam.</small><b>27</b><small>févr.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 2</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-01-31"><small>dim.</small><b>31</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-02-28"><small>dim.</small><b>28</b><small>févr.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 3</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-03-14"><small>dim.</small><b>14</b><small>mars</small></span></div></div></div></div>
             <dl class="fi-infos">
               <div class="fi-large"><dt>Format</dt><dd>En ligne, ou en présentiel à Barcelone (Tandem Studios, Via Laietana 45)</dd></div>
               <div><dt>Durée</dt><dd>1 jour par niveau</dd></div>
-              <div class="fi-large"><dt>Dates en ligne</dt><dd><span>Niveau 1 : 19 décembre 2026, 9 janvier 2027 ou 23 janvier 2027</span><span>Niveau 2 : 20 février 2027</span><span>Niveau 3 : 13 mars 2027</span></dd></div>
-              <div class="fi-large"><dt>Tarifs en ligne</dt><dd><!-- Niveau 1 : une ligne par date. Early bird 150 € jusqu'à la date data-eb, puis 180 € ; la ligne disparaît après la session (data-jusqua). --><span class="fi-tarif" data-jusqua="2026-12-19"><span><span data-jusqua="2026-11-30">Niveau 1 · samedi 19 décembre : 150 € (early bird jusqu'au 30 novembre, puis 180 €)</span><span data-apres="2026-11-30" hidden>Niveau 1 · samedi 19 décembre : 180 €</span></span><a href="#" data-stripe="reiki1_1219" data-stripe-eb="reiki1_1219_eb" data-eb="2026-11-30" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif" data-jusqua="2027-01-09"><span><span data-jusqua="2026-12-31">Niveau 1 · samedi 9 janvier : 150 € (early bird jusqu'au 31 décembre, puis 180 €)</span><span data-apres="2026-12-31" hidden>Niveau 1 · samedi 9 janvier : 180 €</span></span><a href="#" data-stripe="reiki1_0109" data-stripe-eb="reiki1_0109_eb" data-eb="2026-12-31" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif" data-jusqua="2027-01-23"><span><span data-jusqua="2027-01-10">Niveau 1 · samedi 23 janvier : 150 € (early bird jusqu'au 10 janvier, puis 180 €)</span><span data-apres="2027-01-10" hidden>Niveau 1 · samedi 23 janvier : 180 €</span></span><a href="#" data-stripe="reiki1_0123" data-stripe-eb="reiki1_0123_eb" data-eb="2027-01-10" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif"><span>Niveau 2 : 180 €</span><a href="#" data-stripe="reiki2" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif"><span>Niveau 3 : 250 €</span><a href="#" data-stripe="reiki3" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif"><span>Pack 3 niveaux : 520 € (au lieu de 610 €)</span><a href="#" data-stripe="reikipack" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span></dd></div>
-              <div class="fi-large"><dt>Dates à Barcelone</dt><dd><span>Niveau 1 : samedi 16 janvier, samedi 30 janvier ou samedi 27 février 2027</span><span>Niveau 2 : dimanche 31 janvier ou dimanche 28 février 2027</span><span>Niveau 3 : dimanche 14 mars 2027</span></dd></div>
-              <div class="fi-large"><dt>Tarifs à Barcelone</dt><dd><!-- Présentiel Barcelone : réservation par WhatsApp en attendant les liens Stripe ; chaque ligne disparaît après sa date (data-jusqua). --><span class="fi-tarif" data-jusqua="2027-01-16"><span>Niveau 1 · samedi 16 janvier : 180 €</span><a href="#" data-reserver="Formation Reiki niveau 1 à Barcelone, samedi 16 janvier 2027" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/></svg><span>Réserver</span></a></span><span class="fi-tarif" data-jusqua="2027-01-30"><span>Niveau 1 · samedi 30 janvier : 180 €</span><a href="#" data-reserver="Formation Reiki niveau 1 à Barcelone, samedi 30 janvier 2027" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/></svg><span>Réserver</span></a></span><span class="fi-tarif" data-jusqua="2027-02-27"><span>Niveau 1 · samedi 27 février : 180 €</span><a href="#" data-reserver="Formation Reiki niveau 1 à Barcelone, samedi 27 février 2027" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/></svg><span>Réserver</span></a></span><span class="fi-tarif" data-jusqua="2027-01-31"><span>Niveau 2 · dimanche 31 janvier : 180 €</span><a href="#" data-reserver="Formation Reiki niveau 2 à Barcelone, dimanche 31 janvier 2027" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/></svg><span>Réserver</span></a></span><span class="fi-tarif" data-jusqua="2027-02-28"><span>Niveau 2 · dimanche 28 février : 180 €</span><a href="#" data-reserver="Formation Reiki niveau 2 à Barcelone, dimanche 28 février 2027" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/></svg><span>Réserver</span></a></span><span class="fi-tarif" data-jusqua="2027-03-14"><span>Niveau 3 · dimanche 14 mars : 250 €</span><a href="#" data-reserver="Formation Reiki niveau 3 à Barcelone, dimanche 14 mars 2027" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/></svg><span>Réserver</span></a></span></dd></div>
+              <div class="fi-large fi-online"><dt>Tarifs en ligne</dt><dd><!-- Niveau 1 : une ligne par date. Early bird 150 € jusqu'à la date data-eb, puis 180 € ; la ligne disparaît après la session (data-jusqua). --><span class="fi-tarif" data-jusqua="2026-12-19"><span><span data-jusqua="2026-11-30">Niveau 1 · samedi 19 décembre : 150 € (early bird jusqu'au 30 novembre, puis 180 €)</span><span data-apres="2026-11-30" hidden>Niveau 1 · samedi 19 décembre : 180 €</span></span><a href="#" data-stripe="reiki1_1219" data-stripe-eb="reiki1_1219_eb" data-eb="2026-11-30" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif" data-jusqua="2027-01-09"><span><span data-jusqua="2026-12-31">Niveau 1 · samedi 9 janvier : 150 € (early bird jusqu'au 31 décembre, puis 180 €)</span><span data-apres="2026-12-31" hidden>Niveau 1 · samedi 9 janvier : 180 €</span></span><a href="#" data-stripe="reiki1_0109" data-stripe-eb="reiki1_0109_eb" data-eb="2026-12-31" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif" data-jusqua="2027-01-23"><span><span data-jusqua="2027-01-10">Niveau 1 · samedi 23 janvier : 150 € (early bird jusqu'au 10 janvier, puis 180 €)</span><span data-apres="2027-01-10" hidden>Niveau 1 · samedi 23 janvier : 180 €</span></span><a href="#" data-stripe="reiki1_0123" data-stripe-eb="reiki1_0123_eb" data-eb="2027-01-10" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif"><span>Niveau 2 : 180 €</span><a href="#" data-stripe="reiki2" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif"><span>Niveau 3 : 250 €</span><a href="#" data-stripe="reiki3" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif"><span>Pack 3 niveaux : 520 € (au lieu de 610 €)</span><a href="#" data-stripe="reikipack" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span></dd></div>
+              <div class="fi-large fi-bcn"><dt>Tarifs à Barcelone</dt><dd><!-- Présentiel Barcelone : un lien Stripe par date ; chaque ligne disparaît après sa date (data-jusqua). --><span class="fi-tarif" data-jusqua="2027-01-16"><span>Niveau 1 · samedi 16 janvier : 180 €</span><a href="#" data-stripe="reiki1_bcn_0116" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif" data-jusqua="2027-01-30"><span>Niveau 1 · samedi 30 janvier : 180 €</span><a href="#" data-stripe="reiki1_bcn_0130" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif" data-jusqua="2027-02-27"><span>Niveau 1 · samedi 27 février : 180 €</span><a href="#" data-stripe="reiki1_bcn_0227" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif" data-jusqua="2027-01-31"><span>Niveau 2 · dimanche 31 janvier : 180 €</span><a href="#" data-stripe="reiki2_bcn_0131" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif" data-jusqua="2027-02-28"><span>Niveau 2 · dimanche 28 février : 180 €</span><a href="#" data-stripe="reiki2_bcn_0228" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span><span class="fi-tarif" data-jusqua="2027-03-14"><span>Niveau 3 · dimanche 14 mars : 250 €</span><a href="#" data-stripe="reiki3_bcn_0314" class="fi-payer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payer</span></a></span></dd></div>
             </dl>
           </section>
           <section class="fi-cta">
@@ -1202,6 +1236,12 @@
       reiki1_0123: 'https://buy.stripe.com/eVq8wJ0xe50ZcUy2mgd7q0g',    // 23/01/2027 — 180 €
       reiki2: 'https://buy.stripe.com/9B6bIV1BifFD3jYe4Yd7q08',          // Formation Reiki niveau 2 — 180 €
       reiki3: 'https://buy.stripe.com/14AdR30xe9hfaMqgd6d7q09',          // Formation Reiki niveau 3 — 250 €
+      reiki1_bcn_0116: 'https://buy.stripe.com/4gM00dgwc50Z9Im8KEd7q0h', // Présentiel Barcelone · Niveau 1 · 16/01/2027 — 180 €
+      reiki1_bcn_0130: 'https://buy.stripe.com/fZudR3fs879707Mf92d7q0i', // Présentiel Barcelone · Niveau 1 · 30/01/2027 — 180 €
+      reiki1_bcn_0227: 'https://buy.stripe.com/fZu6oBcfWdxvf2Gf92d7q0j', // Présentiel Barcelone · Niveau 1 · 27/02/2027 — 180 €
+      reiki2_bcn_0131: 'https://buy.stripe.com/aFaeV7a7O50Z4o23qkd7q0k', // Présentiel Barcelone · Niveau 2 · 31/01/2027 — 180 €
+      reiki2_bcn_0228: 'https://buy.stripe.com/4gM4gt1Bi1ONaMqgd6d7q0l', // Présentiel Barcelone · Niveau 2 · 28/02/2027 — 180 €
+      reiki3_bcn_0314: 'https://buy.stripe.com/6oUfZb1Bi3WVaMqd0Ud7q0m', // Présentiel Barcelone · Niveau 3 · 14/03/2027 — 250 €
       reikipack: 'https://buy.stripe.com/5kQ8wJ2Fm1ON5s65ysd7q0a'        // Formation Reiki pack 3 niveaux — 520 €
     };
 
@@ -1410,10 +1450,6 @@
 "Durée": [
 "Duración",
 "Duration"
-],
-"Prochaine session": [
-"Próxima edición",
-"Next session"
 ],
 "Je veux me renseigner": [
 "Quiero informarme",
@@ -1711,10 +1747,6 @@
 "1 día por nivel",
 "1 day per level"
 ],
-"19 décembre 2026": [
-"19 de diciembre de 2026",
-"19 December 2026"
-],
 "Tarif": [
 "Precio",
 "Price"
@@ -1835,18 +1867,6 @@
 "El Reiki es una práctica de bienestar. En ningún caso sustituye una consulta, un diagnóstico o un tratamiento médico.",
 "Reiki is a wellbeing practice. It never replaces medical advice, diagnosis or treatment."
 ],
-"Niveau 1 : 19 décembre 2026, 9 janvier 2027 ou 23 janvier 2027": [
-"Nivel 1: 19 de diciembre de 2026, 9 de enero de 2027 o 23 de enero de 2027",
-"Level 1: 19 December 2026, 9 January 2027 or 23 January 2027"
-],
-"Niveau 2 : 20 février 2027": [
-"Nivel 2: 20 de febrero de 2027",
-"Level 2: 20 February 2027"
-],
-"Niveau 3 : 13 mars 2027": [
-"Nivel 3: 13 de marzo de 2027",
-"Level 3: 13 March 2027"
-],
 "Niveau 1 · Les fondations": [
 "Nivel 1 · Los fundamentos",
 "Level 1 · The foundations"
@@ -1930,14 +1950,6 @@
 "Dès 150 €": [
 "Desde 150 €",
 "From €150"
-],
-"9 janvier 2027": [
-"9 de enero de 2027",
-"9 January 2027"
-],
-"23 janvier 2027": [
-"23 de enero de 2027",
-"23 January 2027"
 ],
 "Économisez 25 €": [
 "Ahorra 25 €",
@@ -2111,53 +2123,13 @@
 "Online o en Barcelona",
 "Online or in Barcelona"
 ],
-"Prochaine date en ligne": [
-"Próxima fecha online",
-"Next online date"
-],
-"Prochaine date à Barcelone": [
-"Próxima fecha en Barcelona",
-"Next date in Barcelona"
-],
-"16 janvier 2027": [
-"16 de enero de 2027",
-"16 January 2027"
-],
-"30 janvier 2027": [
-"30 de enero de 2027",
-"30 January 2027"
-],
-"27 février 2027": [
-"27 de febrero de 2027",
-"27 February 2027"
-],
 "En ligne, ou en présentiel à Barcelone (Tandem Studios, Via Laietana 45)": [
 "Online, o presencial en Barcelona (Tandem Studios, Via Laietana 45)",
 "Online, or in person in Barcelona (Tandem Studios, Via Laietana 45)"
 ],
-"Dates en ligne": [
-"Fechas online",
-"Online dates"
-],
 "Tarifs en ligne": [
 "Precios online",
 "Online prices"
-],
-"Dates à Barcelone": [
-"Fechas en Barcelona",
-"Dates in Barcelona"
-],
-"Niveau 1 : samedi 16 janvier, samedi 30 janvier ou samedi 27 février 2027": [
-"Nivel 1: sábado 16 de enero, sábado 30 de enero o sábado 27 de febrero de 2027",
-"Level 1: Saturday 16 January, Saturday 30 January or Saturday 27 February 2027"
-],
-"Niveau 2 : dimanche 31 janvier ou dimanche 28 février 2027": [
-"Nivel 2: domingo 31 de enero o domingo 28 de febrero de 2027",
-"Level 2: Sunday 31 January or Sunday 28 February 2027"
-],
-"Niveau 3 : dimanche 14 mars 2027": [
-"Nivel 3: domingo 14 de marzo de 2027",
-"Level 3: Sunday 14 March 2027"
 ],
 "Réserver": [
 "Reservar",
@@ -2167,53 +2139,85 @@
 "Nivel 1 · sábado 16 de enero: 180 €",
 "Level 1 · Saturday 16 January: €180"
 ],
-"Formation Reiki niveau 1 à Barcelone, samedi 16 janvier 2027": [
-"Formación de Reiki nivel 1 en Barcelona, sábado 16 de enero de 2027",
-"Reiki training level 1 in Barcelona, Saturday 16 January 2027"
-],
 "Niveau 1 · samedi 30 janvier : 180 €": [
 "Nivel 1 · sábado 30 de enero: 180 €",
 "Level 1 · Saturday 30 January: €180"
-],
-"Formation Reiki niveau 1 à Barcelone, samedi 30 janvier 2027": [
-"Formación de Reiki nivel 1 en Barcelona, sábado 30 de enero de 2027",
-"Reiki training level 1 in Barcelona, Saturday 30 January 2027"
 ],
 "Niveau 1 · samedi 27 février : 180 €": [
 "Nivel 1 · sábado 27 de febrero: 180 €",
 "Level 1 · Saturday 27 February: €180"
 ],
-"Formation Reiki niveau 1 à Barcelone, samedi 27 février 2027": [
-"Formación de Reiki nivel 1 en Barcelona, sábado 27 de febrero de 2027",
-"Reiki training level 1 in Barcelona, Saturday 27 February 2027"
-],
 "Niveau 2 · dimanche 31 janvier : 180 €": [
 "Nivel 2 · domingo 31 de enero: 180 €",
 "Level 2 · Sunday 31 January: €180"
-],
-"Formation Reiki niveau 2 à Barcelone, dimanche 31 janvier 2027": [
-"Formación de Reiki nivel 2 en Barcelona, domingo 31 de enero de 2027",
-"Reiki training level 2 in Barcelona, Sunday 31 January 2027"
 ],
 "Niveau 2 · dimanche 28 février : 180 €": [
 "Nivel 2 · domingo 28 de febrero: 180 €",
 "Level 2 · Sunday 28 February: €180"
 ],
-"Formation Reiki niveau 2 à Barcelone, dimanche 28 février 2027": [
-"Formación de Reiki nivel 2 en Barcelona, domingo 28 de febrero de 2027",
-"Reiki training level 2 in Barcelona, Sunday 28 February 2027"
-],
 "Niveau 3 · dimanche 14 mars : 250 €": [
 "Nivel 3 · domingo 14 de marzo: 250 €",
 "Level 3 · Sunday 14 March: €250"
 ],
-"Formation Reiki niveau 3 à Barcelone, dimanche 14 mars 2027": [
-"Formación de Reiki nivel 3 en Barcelona, domingo 14 de marzo de 2027",
-"Reiki training level 3 in Barcelona, Sunday 14 March 2027"
-],
 "Tarifs à Barcelone": [
 "Precios en Barcelona",
 "Prices in Barcelona"
+],
+"sam.": [
+"sáb.",
+"Sat"
+],
+"dim.": [
+"dom.",
+"Sun"
+],
+"déc.": [
+"dic.",
+"Dec"
+],
+"janv.": [
+"ene.",
+"Jan"
+],
+"févr.": [
+"feb.",
+"Feb"
+],
+"mars": [
+"mar.",
+"Mar"
+],
+"Prochaines dates · Reiki Usui tibétain": [
+"Próximas fechas · Reiki Usui Tibetano",
+"Upcoming dates · Usui Tibetan Reiki"
+],
+"Cours en direct, depuis chez vous": [
+"Clase en directo, desde casa",
+"Live class, from home"
+],
+"Niveau 1": [
+"Nivel 1",
+"Level 1"
+],
+"Niveau 2": [
+"Nivel 2",
+"Level 2"
+],
+"Niveau 3": [
+"Nivel 3",
+"Level 3"
+],
+"Réserver en ligne": [
+"Reservar online",
+"Book online"
+],
+"Présentiel à Barcelone": [
+"Presencial en Barcelona",
+"In person in Barcelona"
+],
+"Réserver à Barcelone": [
+"Reservar en Barcelona",
+"Book in Barcelona"
 ]
 };
   const UI = {

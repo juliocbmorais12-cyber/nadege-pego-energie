@@ -386,14 +386,13 @@
     .cal-online .cal-badge{ color:var(--lila); }
     .cal-bcn .cal-badge{ color:var(--oro-claro); }
     .cal-sous{ margin-top:2px; font-size:.8rem; color:rgba(247,241,232,.65); }
-    .cal-niveau{ display:flex; align-items:center; gap:14px; padding-top:14px; border-top:1px solid rgba(247,241,232,.1); }
-    .cal-niv{ flex:none; width:4.6rem; font-family:"Cormorant Garamond",serif; font-size:1.15rem; color:var(--perla); }
-    .cal-dates{ display:flex; flex-wrap:wrap; gap:8px; }
-    .cal-date{ display:flex; flex-direction:column; align-items:center; justify-content:center; width:60px; padding:6px 0 7px; border-radius:14px; line-height:1.05; }
-    .cal-date small{ font-size:.66rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
-    .cal-date b{ font-family:"Cormorant Garamond",serif; font-size:1.8rem; font-weight:600; }
+    .cal-niveau{ display:flex; flex-direction:column; gap:8px; padding-top:14px; border-top:1px solid rgba(247,241,232,.1); }
+    .cal-niv{ font-family:"Cormorant Garamond",serif; font-size:1.3rem; line-height:1.1; color:var(--perla); }
+    .cal-dates{ display:flex; flex-direction:column; gap:7px; }
+    .cal-date{ display:flex; align-items:center; gap:10px; padding:9px 14px; border-radius:12px; font-size:.95rem; font-weight:600; white-space:nowrap; }
+    .cal-date::before{ content:""; flex:none; width:8px; height:8px; border-radius:50%; background:currentColor; }
     .cal-online .cal-date{ background:rgba(199,174,232,.14); border:1px solid rgba(199,174,232,.6); color:var(--lila); }
-    .cal-bcn .cal-date{ background:linear-gradient(160deg,var(--oro-claro),var(--oro)); color:#1a0b2e; }
+    .cal-bcn .cal-date{ background:linear-gradient(135deg,var(--oro-claro),var(--oro)); color:#1a0b2e; }
     .cal-btn{ margin-top:auto; align-self:flex-start; padding:.6rem 1.3rem; border-radius:999px; font-size:.85rem; font-weight:600; transition:transform .2s; }
     .cal-btn:hover{ transform:translateY(-2px); }
     .cal-online .cal-btn{ border:1px solid var(--lila); color:var(--lila); }
@@ -404,7 +403,9 @@
     .fi-infos > div.fi-online .fi-payer{ background:var(--lila); }
     .fi-infos > div.fi-bcn{ border-color:rgba(214,180,110,.7); background:rgba(214,180,110,.07); }
     .fi-infos > div.fi-bcn dt{ color:var(--oro-claro); font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
-    @media (max-width:420px){ .cal{ padding:20px 16px; } .cal-niveau{ flex-direction:column; align-items:flex-start; gap:8px; } }
+    .cal{ min-width:0; }
+    @media (max-width:420px){ .cal{ padding:20px 14px; } .cal-date{ font-size:.88rem; padding:8px 12px; } }
+    @media (max-width:370px){ .cal{ padding:18px 12px; } .cal-date{ font-size:.8rem; padding:8px 10px; gap:8px; } }
     body.fiche-ouverte{ overflow:hidden; }
     @media (max-width: 860px){
       .fi-hero{ grid-template-columns:1fr; padding:64px 22px 28px; }
@@ -878,7 +879,7 @@
           <p class="mt-6 leading-relaxed text-perla/70">Je transmets ce que plus de 20 ans de pratique m'ont appris, à travers la formation Reiki.</p>
         </div>
         <!-- Calendrier Reiki : en ligne (lila) / présentiel Barcelone (or). Chaque date disparaît après le jour J (data-jusqua). -->
-        <div class="revelar cal-zone"><p class="cal-eyebrow font-display">Prochaines dates · Reiki Usui tibétain</p><div class="cal-duo"><div class="cal cal-online"><div class="cal-tete"><span class="cal-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><p class="cal-badge">En ligne</p><p class="cal-sous">Cours en direct, depuis chez vous</p></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 1</p><div class="cal-dates"><span class="cal-date" data-jusqua="2026-12-19"><small>sam.</small><b>19</b><small>déc.</small></span><span class="cal-date" data-jusqua="2027-01-09"><small>sam.</small><b>9</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-01-23"><small>sam.</small><b>23</b><small>janv.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 2</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-02-20"><small>sam.</small><b>20</b><small>févr.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 3</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-03-13"><small>sam.</small><b>13</b><small>mars</small></span></div></div><a href="#fiche-reiki" data-fiche="fiche-reiki" data-cible="tarifs" class="cal-btn">Réserver en ligne</a></div><div class="cal cal-bcn"><div class="cal-tete"><span class="cal-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><p class="cal-badge">Présentiel à Barcelone</p><p class="cal-sous">Tandem Studios · Via Laietana 45</p></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 1</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-01-16"><small>sam.</small><b>16</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-01-30"><small>sam.</small><b>30</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-02-27"><small>sam.</small><b>27</b><small>févr.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 2</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-01-31"><small>dim.</small><b>31</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-02-28"><small>dim.</small><b>28</b><small>févr.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 3</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-03-14"><small>dim.</small><b>14</b><small>mars</small></span></div></div><a href="#fiche-reiki" data-fiche="fiche-reiki" data-cible="tarifs" class="cal-btn">Réserver à Barcelone</a></div></div></div>
+        <div class="revelar cal-zone"><p class="cal-eyebrow font-display">Prochaines dates · Reiki Usui tibétain</p><div class="cal-duo"><div class="cal cal-online"><div class="cal-tete"><span class="cal-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><p class="cal-badge">En ligne</p><p class="cal-sous">Cours en direct, depuis chez vous</p></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 1</p><div class="cal-dates"><span class="cal-date" data-jusqua="2026-12-19">samedi 19 décembre 2026</span><span class="cal-date" data-jusqua="2027-01-09">samedi 9 janvier 2027</span><span class="cal-date" data-jusqua="2027-01-23">samedi 23 janvier 2027</span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 2</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-02-20">samedi 20 février 2027</span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 3</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-03-13">samedi 13 mars 2027</span></div></div><a href="#fiche-reiki" data-fiche="fiche-reiki" data-cible="tarifs" class="cal-btn">Réserver en ligne</a></div><div class="cal cal-bcn"><div class="cal-tete"><span class="cal-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><p class="cal-badge">Présentiel à Barcelone</p><p class="cal-sous">Tandem Studios · Via Laietana 45</p></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 1</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-01-16">samedi 16 janvier 2027</span><span class="cal-date" data-jusqua="2027-01-30">samedi 30 janvier 2027</span><span class="cal-date" data-jusqua="2027-02-27">samedi 27 février 2027</span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 2</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-01-31">dimanche 31 janvier 2027</span><span class="cal-date" data-jusqua="2027-02-28">dimanche 28 février 2027</span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 3</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-03-14">dimanche 14 mars 2027</span></div></div><a href="#fiche-reiki" data-fiche="fiche-reiki" data-cible="tarifs" class="cal-btn">Réserver à Barcelone</a></div></div></div>
         <div class="mt-14 grid gap-6" style="max-width:30rem;margin-left:auto;margin-right:auto">
           <article class="revelar flex flex-col overflow-hidden rounded-[32px] border border-oro/30" style="background:linear-gradient(180deg,rgba(26,11,46,.95),rgba(61,26,99,.75))">
             <div class="relative aspect-[11/10]">
@@ -1181,7 +1182,7 @@
           </section>
           <section class="fi-bloc">
             <h3 class="font-display fi-h">Dates et tarifs</h3>
-            <div class="cal-duo"><div class="cal cal-online"><div class="cal-tete"><span class="cal-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><p class="cal-badge">En ligne</p><p class="cal-sous">Cours en direct, depuis chez vous</p></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 1</p><div class="cal-dates"><span class="cal-date" data-jusqua="2026-12-19"><small>sam.</small><b>19</b><small>déc.</small></span><span class="cal-date" data-jusqua="2027-01-09"><small>sam.</small><b>9</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-01-23"><small>sam.</small><b>23</b><small>janv.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 2</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-02-20"><small>sam.</small><b>20</b><small>févr.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 3</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-03-13"><small>sam.</small><b>13</b><small>mars</small></span></div></div></div><div class="cal cal-bcn"><div class="cal-tete"><span class="cal-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><p class="cal-badge">Présentiel à Barcelone</p><p class="cal-sous">Tandem Studios · Via Laietana 45</p></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 1</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-01-16"><small>sam.</small><b>16</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-01-30"><small>sam.</small><b>30</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-02-27"><small>sam.</small><b>27</b><small>févr.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 2</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-01-31"><small>dim.</small><b>31</b><small>janv.</small></span><span class="cal-date" data-jusqua="2027-02-28"><small>dim.</small><b>28</b><small>févr.</small></span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 3</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-03-14"><small>dim.</small><b>14</b><small>mars</small></span></div></div></div></div>
+            <div class="cal-duo"><div class="cal cal-online"><div class="cal-tete"><span class="cal-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><p class="cal-badge">En ligne</p><p class="cal-sous">Cours en direct, depuis chez vous</p></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 1</p><div class="cal-dates"><span class="cal-date" data-jusqua="2026-12-19">samedi 19 décembre 2026</span><span class="cal-date" data-jusqua="2027-01-09">samedi 9 janvier 2027</span><span class="cal-date" data-jusqua="2027-01-23">samedi 23 janvier 2027</span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 2</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-02-20">samedi 20 février 2027</span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 3</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-03-13">samedi 13 mars 2027</span></div></div></div><div class="cal cal-bcn"><div class="cal-tete"><span class="cal-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><p class="cal-badge">Présentiel à Barcelone</p><p class="cal-sous">Tandem Studios · Via Laietana 45</p></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 1</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-01-16">samedi 16 janvier 2027</span><span class="cal-date" data-jusqua="2027-01-30">samedi 30 janvier 2027</span><span class="cal-date" data-jusqua="2027-02-27">samedi 27 février 2027</span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 2</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-01-31">dimanche 31 janvier 2027</span><span class="cal-date" data-jusqua="2027-02-28">dimanche 28 février 2027</span></div></div><div class="cal-niveau"><p class="cal-niv">Niveau 3</p><div class="cal-dates"><span class="cal-date" data-jusqua="2027-03-14">dimanche 14 mars 2027</span></div></div></div></div>
             <dl class="fi-infos">
               <div class="fi-large"><dt>Format</dt><dd>En ligne, ou en présentiel à Barcelone (Tandem Studios, Via Laietana 45)</dd></div>
               <div><dt>Durée</dt><dd>1 jour par niveau</dd></div>
@@ -2144,26 +2145,6 @@
 "Precios en Barcelona",
 "Prices in Barcelona"
 ],
-"sam.": [
-"sáb.",
-"Sat"
-],
-"dim.": [
-"dom.",
-"Sun"
-],
-"déc.": [
-"dic.",
-"Dec"
-],
-"janv.": [
-"ene.",
-"Jan"
-],
-"févr.": [
-"feb.",
-"Feb"
-],
 "mars": [
 "mar.",
 "Mar"
@@ -2207,6 +2188,50 @@
 "Soin à l'huile de tout le corps, avec Reiki intégré": [
 "Tratamiento con aceite de todo el cuerpo, con Reiki integrado",
 "Full-body oil treatment with integrated Reiki"
+],
+"samedi 19 décembre 2026": [
+"sábado 19 de diciembre de 2026",
+"Saturday 19 December 2026"
+],
+"samedi 9 janvier 2027": [
+"sábado 9 de enero de 2027",
+"Saturday 9 January 2027"
+],
+"samedi 23 janvier 2027": [
+"sábado 23 de enero de 2027",
+"Saturday 23 January 2027"
+],
+"samedi 20 février 2027": [
+"sábado 20 de febrero de 2027",
+"Saturday 20 February 2027"
+],
+"samedi 13 mars 2027": [
+"sábado 13 de marzo de 2027",
+"Saturday 13 March 2027"
+],
+"samedi 16 janvier 2027": [
+"sábado 16 de enero de 2027",
+"Saturday 16 January 2027"
+],
+"samedi 30 janvier 2027": [
+"sábado 30 de enero de 2027",
+"Saturday 30 January 2027"
+],
+"samedi 27 février 2027": [
+"sábado 27 de febrero de 2027",
+"Saturday 27 February 2027"
+],
+"dimanche 31 janvier 2027": [
+"domingo 31 de enero de 2027",
+"Sunday 31 January 2027"
+],
+"dimanche 28 février 2027": [
+"domingo 28 de febrero de 2027",
+"Sunday 28 February 2027"
+],
+"dimanche 14 mars 2027": [
+"domingo 14 de marzo de 2027",
+"Sunday 14 March 2027"
 ]
 };
   const UI = {

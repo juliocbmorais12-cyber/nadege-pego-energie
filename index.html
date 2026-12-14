@@ -251,6 +251,9 @@
     .formule .f-badge{ position:absolute; top:-10px; right:12px; padding:.15rem .6rem; border-radius:999px; font-size:.68rem; font-weight:500; color:var(--abismo); background:var(--oro); }
     .formule-detail[hidden]{ display:none !important; }
     @media (max-width:380px){ .formule{ padding:16px 12px 14px; } .formule .f-prix{ font-size:1.7rem; } }
+    .formule .f-badge{ white-space:nowrap; line-height:1.5; }
+    /* Mobile : le badge passe dans le flux, au-dessus du titre, pour ne jamais chevaucher le texte */
+    @media (max-width:639px){ .formule .f-badge{ position:static; order:-1; align-self:flex-start; max-width:100%; margin:-4px 0 8px; } }
     /* Galerie : même fond que le reste du site, photos en grille, agrandissement au clic */
     .galerie-section{ background:linear-gradient(180deg,transparent,rgba(26,11,46,.6) 30%,rgba(26,11,46,.6) 70%,transparent); }
     #galerie.galerie-section{ padding-top:1.5rem; }
